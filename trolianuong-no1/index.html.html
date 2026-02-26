@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coconut NutriAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glass-card input-card">
+  <h2>🥥 Coconut NutriAI</h2>
+  <p>Smart Nutrition Engine</p>
+
+  <input type="number" id="weight" placeholder="Weight (kg)">
+  <input type="number" id="height" placeholder="Height (cm)">
+  <input type="number" id="age" placeholder="Age">
+
+  <select id="gender">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+
+  <select id="activity">
+    <option value="1.2">Ít vận động</option>
+    <option value="1.375">Vận động nhẹ</option>
+    <option value="1.55">Vận động vừa</option>
+    <option value="1.725">Vận động nhiều</option>
+  </select>
+
+  <select id="goal">
+    <option value="cut">Giảm cân</option>
+    <option value="maintain">Duy trì</option>
+    <option value="bulk">Tăng cân</option>
+  </select>
+
+  <button onclick="analyze()">Phân tích</button>
+</div>
+
+<script>
+function analyze() {
+  let weight = parseFloat(document.getElementById("weight").value);
+  let height = parseFloat(document.getElementById("height").value);
+  let age = parseFloat(document.getElementById("age").value);
+  let gender = document.getElementById("gender").value;
+  let activity = parseFloat(document.getElementById("activity").value);
+  let goal = document.getElementById("goal").value;
+
+  if (!weight || !height || !age) {
+    alert("Vui lòng nhập đầy đủ thông tin");
+    return;
+  }
+
+  let bmr;
+  if (gender === "male") {
+    bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+  } else {
+    bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+  }
+
+  let tdee = bmr * activity;
+
+  let target;
+  if (goal === "cut") target = tdee - 500;
+  if (goal === "maintain") target = tdee;
+  if (goal === "bulk") target = tdee + 400;
+
+  let protein = (target * 0.3) / 4;
+  let carb = (target * 0.4) / 4;
+  let fat = (target * 0.3) / 9;
+
+  localStorage.setItem("analysis", JSON.stringify({
+    bmr, tdee, target, protein, carb, fat, goal
+  }));
+
+  window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

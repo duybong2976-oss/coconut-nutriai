@@ -1,0 +1,76 @@
+result.html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analysis Result</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="glass-card result-card">
+  <h2>📊 AI Nutrition Analysis</h2>
+
+  <div class="stats">
+    <div class="stat-box">
+      <h3 id="bmr"></h3>
+      <p>BMR</p>
+    </div>
+    <div class="stat-box">
+      <h3 id="tdee"></h3>
+      <p>TDEE</p>
+    </div>
+    <div class="stat-box">
+      <h3 id="target"></h3>
+      <p>Target Calories</p>
+    </div>
+  </div>
+
+  <canvas id="macroChart"></canvas>
+
+  <div class="meal-plan" id="meal"></div>
+
+  <button onclick="goBack()">⬅ Back</button>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("analysis"));
+
+document.getElementById("bmr").innerText = Math.round(data.bmr);
+document.getElementById("tdee").innerText = Math.round(data.tdee);
+document.getElementById("target").innerText = Math.round(data.target);
+
+new Chart(document.getElementById("macroChart"), {
+  type: "doughnut",
+  data: {
+    labels: ["Protein", "Carb", "Fat"],
+    datasets: [{
+      data: [
+        Math.round(data.protein),
+        Math.round(data.carb),
+        Math.round(data.fat)
+      ]
+    }]
+  }
+});
+
+let meal;
+if (data.goal === "cut") {
+  meal = "🥗 Sáng: Yến mạch<br>🍗 Trưa: Gà + Rau<br>🐟 Tối: Cá hồi + Salad";
+}
+if (data.goal === "maintain") {
+  meal = "🍳 Sáng: Trứng + Bánh mì<br>🍛 Trưa: Cơm + Thịt<br>🥑 Tối: Salad + Bơ";
+}
+if (data.goal === "bulk") {
+  meal = "🥞 Sáng: Pancake + Trứng<br>🍝 Trưa: Pasta + Thịt bò<br>🍚 Tối: Cơm + Cá";
+}
+
+document.getElementById("meal").innerHTML = "<h3>Meal Plan</h3>" + meal;
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
